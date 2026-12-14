@@ -17,13 +17,17 @@
       overflow: hidden;
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
-
+    .embed-wrapper {
+          width: 100%;
+          height: 100%;
+          padding: 16px;
+    }
     /* Animated WebGL background layer */
     #glcanvas {
       position: fixed;
       inset: 0;
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100%;
       z-index: 0;
       display: block;
     }
@@ -51,7 +55,15 @@
       overflow: hidden;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
-
+    .card-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #1a1210;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+    }
     .photo-card img {
       width: 100%;
       height: 100%;
@@ -94,25 +106,31 @@
 </head>
 
 <body>
-  <canvas id="glcanvas"></canvas>
+  <div class="embed-wrapper">
+    <div class="card-container">
+        <canvas id="glcanvas"></canvas>
 
-  <div class="section-layout">
-    <!-- Left Photo -->
-    <div class="photo-card">
-      <img src="img/coil_cup.jpg" alt="Ceramic piece">
+        <div class="section-layout">
+          <!-- Left Photo -->
+          <div class="photo-card">
+            <img src="img/coil_cup.jpg" alt="Ceramic piece">
+          </div>
+
+          <!-- Right Text -->
+          <div class="text-column">
+            <h2>Triumphs</h2>
+            <p>The coil allowed me to first properly try out using coils from the start. It also didn't totally end in a bad shape, which I am happy about. I also thought that it was one of my better
+            ceramic coats, which I like. </p>
+
+            <h2>Challenges</h2>
+            <p>I didn't exactly like the process of smooth coils which made it less enjoyable overall to make. I also thought that the outter coating wasn't as good looking as it could've been because of the
+            weirder topology of the pot because of the placed shapes.</p>
+          </div>
+        </div>
     </div>
 
-    <!-- Right Text -->
-    <div class="text-column">
-      <h2>Triumphs</h2>
-      <p>The coil allowed me to first properly try out using coils from the start. It also didn't totally end in a bad shape, which I am happy about. I also thought that it was one of my better
-      ceramic coats, which I like. </p>
-
-      <h2>Challenges</h2>
-      <p>I didn't exactly like the process of smooth coils which made it less enjoyable overall to make. I also thought that the outter coating wasn't as good looking as it could've been because of the
-      weirder topology of the pot because of the placed shapes.</p>
-    </div>
   </div>
+
 
   <script src="js/coil.js"></script>
 </body>
