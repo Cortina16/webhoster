@@ -17,13 +17,17 @@
       overflow: hidden;
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
-
+    .embed-wrapper {
+          width: 100%;
+          height: 100%;
+          padding: 20px 24px 36px;
+    }
     /* Animated WebGL background layer */
     #glcanvas {
-      position: fixed;
+      position: absolute;
       inset: 0;
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100%;
       z-index: 0;
       display: block;
     }
@@ -41,7 +45,17 @@
       padding: 32px 48px;
       color: #ffffff;
     }
+    .card-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
 
+      overflow: hidden;
+      background: #1a1210;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+    }
     .photo-card {
       flex: 0 0 auto;
       width: 280px;
@@ -94,23 +108,27 @@
 </head>
 
 <body>
-  <canvas id="glcanvas"></canvas>
+  <div class="embed-wrapper">
+      <div class="card-container">
+        <canvas id="glcanvas"></canvas>
 
-  <div class="section-layout">
-    <!-- Left Photo -->
-    <div class="photo-card">
-      <img src="img/box.jpg" alt="Ceramic piece">
-    </div>
+        <div class="section-layout">
+          <!-- Left Photo -->
+          <div class="photo-card">
+            <img src="img/box.jpg" alt="Ceramic piece">
+          </div>
 
-    <!-- Right Text -->
-    <div class="text-column">
-      <h2>Triumphs</h2>
-      <p>I think the overall shape came out well with the box. I liked how it was ocean themed, and I also liked using slate in general. I also found the process of combining
-      the plates a fun thing too.</p>
+          <!-- Right Text -->
+          <div class="text-column">
+            <h2>Triumphs</h2>
+            <p>I think the overall shape came out well with the box. I liked how it was ocean themed, and I also liked using slate in general. I also found the process of combining
+            the plates a fun thing too.</p>
 
-      <h2>Challenges</h2>
-      <p>I didn't particularly like how the end lid came out, it didn't align how I wanted it too, and it also only aligned in one orientation which isn't very nice. I also didn't like how the slates kept bending back during merging, it was annoying to deal with.</p>
-    </div>
+            <h2>Challenges</h2>
+            <p>I didn't particularly like how the end lid came out, it didn't align how I wanted it too, and it also only aligned in one orientation which isn't very nice. I also didn't like how the slates kept bending back during merging, it was annoying to deal with.</p>
+          </div>
+        </div>
+      </div>
   </div>
 
   <script src="js/box.js"></script>
